@@ -126,7 +126,10 @@
     if (u.cls === "none") return chk(false, u.why + " " + scheme + " is for MSME exporters.");
     return chk(true, u.why);
   }
-  function capLeft(capV, claimed, label) {
+  // A refused number is unanswered, never zero: blank "already claimed" means nothing claimed, a mistyped one means unknown.
+  function refused(p, k) { return !!(p.refused && p.refused[k]); }
+  function capLeft(capV, claimed, label, bad) {
+    if (bad) return { left: null, c: chk(null, "The " + label + " amount already claimed was not understood: fix it to see what is left of the " + inrWords(capV) + " yearly cap.") };
     var left = capV - (claimed || 0n);
     if (left <= 0n) return { left: 0n, c: chk(false, "Your " + label + " cap of " + inrWords(capV) + " for this year is used up (already claimed " + inr(claimed) + ").") };
     return { left: left, c: chk(true, (claimed ? "Already claimed " + inr(claimed) + " this year; " : "") + inr(left) + " of the " + inrWords(capV) + " yearly cap is left.") };
@@ -165,12 +168,13 @@
     else if (list === "none") c.push(chk(false, "The certificate is not on either notified list: TRACE does not cover it."));
     else c.push(chk(null, "Check that the certificate is on the notified Positive List (" + pct(P.traceStd) + ") or Priority Positive List (" + pct(P.tracePriority) + ")."));
     c.push(icCheck(p.traceIc));
-    var cl = capLeft(P.traceAnnualCap, p.traceClaimed || 0n, "TRACE"); c.push(cl.c);
+    var cl = capLeft(P.traceAnnualCap, p.traceClaimed || 0n, "TRACE", refused(p, "traceClaimed")); c.push(cl.c);
     var b = null;
     if (nn(p.traceCost) !== null) {
       var raw = share(p.traceCost, rate), amt = raw, why = pct(rate) + " of " + inr(p.traceCost) + " (cost without taxes) = " + inr(raw);
       if (amt > P.traceCertCap) { amt = P.traceCertCap; why += ", held to the " + inrWords(P.traceCertCap) + " cap per certificate"; }
-      if (amt > cl.left) { amt = cl.left; why += ", held to the " + inr(cl.left) + " left of your yearly cap"; }
+      if (cl.left === null) { amt = null; why += "; what you could get depends on the yearly cap left, unknown until the amount already claimed is fixed"; }
+      else if (amt > cl.left) { amt = cl.left; why += ", held to the " + inr(cl.left) + " left of your yearly cap"; }
       b = { amount: amt, text: why + ". Rounded down to the paisa." + (list === "priority" || list === "positive" ? "" : " Worked at " + pct(P.traceStd) + "; " + pct(P.tracePriority) + " if the certificate is on the Priority list.") };
     }
     return { checks: c, benefit: b, uses: ["traceStd", "tracePriority", "traceCertCap", "traceAnnualCap"] };
@@ -190,11 +194,12 @@
       "Air freight is covered only from the North-Eastern Region, Jammu and Kashmir and Ladakh.", "Air freight counts only from the North-Eastern Region, Jammu and Kashmir or Ladakh: say whether you are there."));
     else c.push(chk(null, "Choose how the goods travel to the port."));
     c.push(icCheck(p.liftIc));
-    var cl = capLeft(P.liftAnnualCap, p.liftClaimed || 0n, "LIFT"); c.push(cl.c);
+    var cl = capLeft(P.liftAnnualCap, p.liftClaimed || 0n, "LIFT", refused(p, "liftClaimed")); c.push(cl.c);
     var b = null;
     if (nn(p.liftCost) !== null) {
-      var raw = share(p.liftCost, P.liftShare), amt = raw < cl.left ? raw : cl.left;
-      b = { amount: amt, text: pct(P.liftShare) + " of " + inr(p.liftCost) + " actual freight = " + inr(raw) + (amt < raw ? ", held to the " + inr(cl.left) + " left of your yearly cap" : "") + ". Rounded down to the paisa." };
+      var raw = share(p.liftCost, P.liftShare), amt = cl.left === null ? null : raw < cl.left ? raw : cl.left;
+      b = { amount: amt, text: pct(P.liftShare) + " of " + inr(p.liftCost) + " actual freight = " + inr(raw) + (amt === null ? "; what you could get depends on the yearly cap left, unknown until the amount already claimed is fixed" :
+        amt < raw ? ", held to the " + inr(cl.left) + " left of your yearly cap" : "") + ". Rounded down to the paisa." };
     }
     return { checks: c, benefit: b, uses: ["liftShare", "liftAnnualCap", "liftMinKm"] };
   }
@@ -253,7 +258,9 @@
   // profile: see app.js. overrides: { key: BigInt }. today: Date, taken at the moment of the call.
   function evaluate(profile, overrides, today) {
     var pr = params(overrides), P = pr.P, errs = validateParams(P);
-    var u = profile.country === "IN" ? classify(nn(profile.investment), nn(profile.turnover), nn(profile.exports), P) : { cls: null };
+    var u = profile.country !== "IN" ? { cls: null } :
+      ["investment", "turnover", "exports"].some(function (k) { return refused(profile, k); }) ? { cls: null, why: "A size figure you typed (investment, turnover or exports) was not understood: fix it to work out your Udyam class." } :
+      classify(nn(profile.investment), nn(profile.turnover), nn(profile.exports), P);
     if (u.err) errs.push(u.err);
     var out = D.SCHEMES.filter(function (s) { return s.country === profile.country; }).map(function (s) {
       var age = daysBetween(s.checked, today);
@@ -261,6 +268,8 @@
       if (s.status === "closed" || s.status === "info") { r.status = s.status; return r; }
       var e = EVAL[s.id](profile, P, u);
       r.checks = e.checks; r.benefit = e.benefit; r.status = statusOf(e.checks);
+      // A failed condition means nothing to claim: never show an amount as "what you could get" on a card that does not match.
+      if (r.status === "no" && r.benefit && r.benefit.amount != null) r.benefit = { amount: null, text: "Nothing to claim while a condition below is not met (✗). For reference only: " + r.benefit.text };
       e.uses.forEach(function (k) { if (!meta(k).verified) r.unverified.push(k); if (pr.changed.indexOf(k) >= 0) r.changed.push(k); });
       return r;
     });
@@ -268,7 +277,16 @@
     return { results: out, udyam: u, errors: errs, changed: pr.changed, P: P };
   }
 
-  var api = { parseAmount: parseAmount, inr: inr, php: php, inrWords: inrWords, pct: pct, share: share, params: params, validateParams: validateParams,
+  // The saved answers as read back from storage. Throws on anything that is not the shape the page writes,
+  // so a damaged copy is named and kept instead of half-loading (a number for "fields" broke every input).
+  function parseSaved(raw) {
+    var s = JSON.parse(raw);
+    function obj(x) { return x != null && typeof x === "object" && !Array.isArray(x); }
+    if (!obj(s) || (s.country !== "IN" && s.country !== "PH") || (s.fields != null && !obj(s.fields)) || (s.params != null && !obj(s.params))) throw new Error("bad shape");
+    return { country: s.country, fields: s.fields || {}, params: s.params || {} };
+  }
+
+  var api = { parseSaved: parseSaved, parseAmount: parseAmount, inr: inr, php: php, inrWords: inrWords, pct: pct, share: share, params: params, validateParams: validateParams,
     paramText: paramText, paramInput: paramInput, parseParam: parseParam, meta: meta, classify: classify, statusOf: statusOf, evaluate: evaluate,
     daysBetween: daysBetween, STALE_DAYS: STALE_DAYS, data: D };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Finder = api;

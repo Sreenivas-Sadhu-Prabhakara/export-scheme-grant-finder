@@ -181,3 +181,50 @@ test("every country always lists its programmes, so an empty list cannot happen"
   assert.ok(F.evaluate({ country: "IN" }, {}, TODAY).results.length >= 6);
   assert.ok(F.evaluate({ country: "PH" }, {}, TODAY).results.length >= 5);
 });
+
+// Review fixes (MSME-185 review, 29 Dec 2026).
+test("a mistyped 'already claimed' is unknown, not zero: confirm, and no amount on the full cap", () => {
+  const t = find(F.evaluate(goodIN({ traceClaimed: null, refused: { traceClaimed: true } }), {}, TODAY), "trace");
+  assert.equal(t.status, "confirm");
+  assert.equal(t.benefit.amount, null);
+  assert.ok(t.checks.some((c) => c.ok === null && /already claimed was not understood/.test(c.text)));
+  const l = find(F.evaluate(goodIN({ liftClaimed: null, refused: { liftClaimed: true } }), {}, TODAY), "lift");
+  assert.equal(l.status, "confirm");
+  assert.equal(l.benefit.amount, null);
+  // a blank one still means nothing claimed yet
+  assert.equal(find(F.evaluate(goodIN(), {}, TODAY), "trace").benefit.amount, rupees(240000));
+});
+
+test("a mistyped export figure leaves the Udyam class unknown, never computed with exports counted", () => {
+  // 600 cr turnover, 550 cr exports: medium with exports left out, 'not an MSME' if they were counted
+  const r = F.evaluate(goodIN({ turnover: 600n * CR, exports: null, refused: { exports: true } }), {}, TODAY);
+  assert.equal(r.udyam.cls, null);
+  assert.equal(find(r, "trace").status, "confirm");
+  assert.equal(find(r, "lift").status, "confirm");
+});
+
+test("a card that does not match shows no amount as 'what you could get'", () => {
+  const t = find(F.evaluate(goodIN({ traceIc: "after" }), {}, TODAY), "trace");
+  assert.equal(t.status, "no");
+  assert.equal(t.benefit.amount, null);
+  assert.match(t.benefit.text, /^Nothing to claim/);
+  const m = find(F.evaluate(goodIN({ exports: 51n * CR, turnover: 60n * CR }), {}, TODAY), "mas");
+  assert.equal(m.status, "no");
+  assert.equal(m.benefit.amount, null);
+  assert.equal(find(F.evaluate(goodIN({ traceClaimed: 25n * L }), {}, TODAY), "trace").benefit.amount, null);
+});
+
+test("saved answers of the wrong shape are refused, not half-loaded", () => {
+  for (const raw of ['{"country":"IN","fields":5}', '{"country":"IN","fields":[]}', '{"country":"PH","params":7}', '{"country":"XX"}', "[]", "null", "", "{"]) {
+    assert.throws(() => F.parseSaved(raw), undefined, raw);
+  }
+  assert.deepEqual(F.parseSaved('{"country":"PH"}'), { country: "PH", fields: {}, params: {} });
+  assert.deepEqual(F.parseSaved('{"country":"IN","fields":{"iec":"yes"},"params":{}}').fields, { iec: "yes" });
+});
+
+test("figures taken from news reports, or amended since their source, are marked 'check current rules'", () => {
+  const r = F.evaluate(goodIN(), {}, TODAY);
+  assert.deepEqual(find(r, "mas").unverified.sort(), ["epcMonthsMin", "masAirMS", "masAirOther", "masTurnoverMax"]);
+  assert.deepEqual(find(r, "lift").unverified.sort(), ["liftAnnualCap", "liftMinKm", "liftShare"]);
+  for (const m of D.PARAMS) if (/^(epmNov|epmNov2|sbcorp)$/.test(m.src)) assert.equal(m.verified, false, m.key);
+});

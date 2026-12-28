@@ -18,7 +18,7 @@ date behind every figure. Part of **Open MSME**, open-source tools for micro and
 - **Philippines.** CITEM exhibitor slots at IFEX Philippines and Manila FAME (conditions from CITEM's 2026 Citizen's Charter),
   CITEM's overseas Philippine pavilions and DTI-EMB business matching, the SB Corp Export Business Expansion Financing loan
   (shown as a loan, not a grant), and PTTC / DTI-EMB training.
-- Every rate and limit is editable in a "Rates and limits used" panel. A changed figure is flagged on every result that uses it.
+- Every rate and limit is editable in a "Rates and limits used" panel. A changed figure is named above the results, and on each scheme whose own rates or caps it changes.
 - Answers are kept in this browser (localStorage) and can be printed or saved as PDF.
 
 ## Who it's for
@@ -33,10 +33,10 @@ Every figure lives in one file, `assets/schemes.js`, with its source. Sources re
 | Rule | Figure used | Source (date) |
 |---|---|---|
 | MAI is the "erstwhile" scheme; only arrears are being cleared. MAS replaces it | MAS: trade fairs, BSMs, delegations up to ₹5 crore per event, RBSMs ₹10 crore; airfare support to MSMEs; proposal-based approval on trade.gov.in | [PIB backgrounder, Export Promotion Mission](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026224799801.pdf) (24 Feb 2026); [DGFT MAS page](https://www.dgft.gov.in/CP/?opt=market-access-support) |
-| MAS airfare, as amended | Up to 95% micro and small, 80% others; preceding-year export turnover at most ₹50 crore (was ₹75 lakh); Export Promotion Council membership at least 3 months (was 6) | [The Policy Edge](https://www.policyedge.in/p/export-promotion-mission-widens-airfare-certification-and-freight-support-for-exporters) (18 Nov 2026); [IANS / The Hans India](https://www.thehansindia.com/business/centre-amends-rules-to-enhance-support-for-exporters-1143285) (18 Nov 2026) |
+| MAS airfare, as amended (**check current rules: news reports**) | Up to 95% micro and small, 80% others; preceding-year export turnover at most ₹50 crore (was ₹75 lakh); Export Promotion Council membership at least 3 months (was 6) | [The Policy Edge](https://www.policyedge.in/p/export-promotion-mission-widens-airfare-certification-and-freight-support-for-exporters) (18 Nov 2026); [IANS / The Hans India](https://www.thehansindia.com/business/centre-amends-rules-to-enhance-support-for-exporters-1143285) (18 Nov 2026) |
 | TRACE | MSME exporters with valid IEC and Udyam; 60% of cost net of taxes (75% on the Priority Positive List), at most ₹25 lakh per certificate and ₹25 lakh per exporter per year; Intent-to-Claim on trade.gov.in before the service | PIB backgrounder (24 Feb 2026); list widened from 462 to 600 certificates: The Policy Edge (18 Nov 2026) |
-| LIFT | MSME exporters of notified products from notified districts; 30% of actual transport cost, at most ₹20 lakh per exporter per financial year; Intent-to-Claim before the service | PIB backgrounder (24 Feb 2026) |
-| LIFT, as amended | Minimum distance 100 km (was 200); waterways added; LCS and ICP count as ports; air freight only from the North-Eastern Region, Jammu and Kashmir and Ladakh; all merchandise except a negative list; 34 States/UTs | The Policy Edge; IANS / The Hans India (18 Nov 2026) |
+| LIFT | MSME exporters of notified products from notified districts; 30% of actual transport cost, at most ₹20 lakh per exporter per financial year (**check current rules**: amended 17 Nov 2026, no amended figure found); Intent-to-Claim before the service | PIB backgrounder (24 Feb 2026) |
+| LIFT, as amended (**check current rules: news reports**) | Minimum distance 100 km (was 200); waterways added; LCS and ICP count as ports; air freight only from the North-Eastern Region, Jammu and Kashmir and Ladakh; all merchandise except a negative list; 34 States/UTs | The Policy Edge; IANS / The Hans India (18 Nov 2026) |
 | TMA foreclosed | Notification No. 17/2/2021-EP (Agri.IV) | [TaxGuru reproduction](https://taxguru.in/dgft/govt-forecloses-tma-scheme-specified-agriculture-products.html) (25 Mar 2022) |
 | Districts as Export Hubs | "A convergence framework, not a funding scheme"; DEPCs prepare District Export Action Plans | [PIB backgrounder, Districts as Export Hubs](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/doc_9769_20260902_11373401.pdf) (2 Sep 2026) |
 | MSME class, S.O. 1364(E) of 21 Mar 2025 | Micro ≤ ₹2.5 cr investment and ≤ ₹10 cr turnover; small ≤ ₹25 cr / ₹100 cr; medium ≤ ₹125 cr / ₹500 cr; exports left out of turnover; registration free | [udyamregistration.gov.in](https://udyamregistration.gov.in/) (from 1 Apr 2025) |
@@ -65,7 +65,8 @@ Then open <http://localhost:8137/>. Tests (Node 20 or later): `node --test`.
   and reports of the November 2026 amendments.
 - **Not confirmed:** whether a non-MSME can get the 80% MAS airfare share ("other eligible exporters" is not defined in
   the sources read); the SB Corp interest rate, term and full eligibility; CITEM participation package prices; any
-  Philippine subsidy amounts. Philippine programme details come partly from news reports and are marked "check current rules".
+  Philippine subsidy amounts. Figures taken only from news reports (the November 2026 MAS and LIFT terms, the SB Corp loan), and the LIFT share and cap that
+  were amended with no amended figure found, are marked "check current rules" in the page.
 - **Not covered:** India's export-credit interventions under Niryat Protsahan (interest subvention, collateral support,
   factoring), the INSIGHT and FLOW interventions (for institutions, not individual exporters), state government schemes, and
   regional DTI programmes.

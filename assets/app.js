@@ -18,9 +18,8 @@
     try { raw = localStorage.getItem(KEY); } catch (e) { loadProblem = "This browser blocks saving, so your answers will not be kept after you close the page."; return; }
     if (raw == null) return;
     try {
-      var s = JSON.parse(raw);
-      if (!s || typeof s !== "object" || (s.country !== "IN" && s.country !== "PH")) throw new Error("bad shape");
-      state.country = s.country; state.fields = s.fields || {}; state.params = s.params || {};
+      var s = F.parseSaved(raw);
+      state.country = s.country; state.fields = s.fields; state.params = s.params;
     } catch (e) {
       try { localStorage.setItem(KEY + "-damaged", raw); } catch (e2) { /* nothing more we can do */ }
       loadProblem = "Your saved answers could not be read, so the form starts empty. The damaged copy is kept in this browser under \"" + KEY + "-damaged\".";
@@ -33,12 +32,12 @@
 
   // ---- read the form ----------------------------------------------------------------------
   function readProfile() {
-    var p = { country: state.country }, bad = 0;
+    var p = { country: state.country, refused: {} }, bad = 0;
     MONEY.concat(COUNT).forEach(function (id) {
       var r = F.parseAmount($(id).value, COUNT.indexOf(id) >= 0 ? 0 : 2), err = $("e-" + id);
       err.textContent = r.ok ? "" : r.err;
       $(id).setAttribute("aria-invalid", r.ok ? "false" : "true");
-      if (!r.ok) bad++;
+      if (!r.ok) { bad++; p.refused[id] = true; }
       p[id] = r.ok ? r.value : null; // a refused number counts as unanswered, never as zero
     });
     PICK.forEach(function (id) { p[id] = $(id).value; });
@@ -113,7 +112,7 @@
       var ol = el("ol", "apply"); s.apply.forEach(function (st) { ol.appendChild(el("li", null, st)); }); body.appendChild(ol);
     }
     var flags = [];
-    if (x.unverified.length) flags.push("Uses figures from a news report (" + x.unverified.map(function (k) { return F.meta(k).label.toLowerCase(); }).join(", ") + "): check current rules.");
+    if (x.unverified.length) flags.push("Uses figures not yet checked against the current official guidelines (" + x.unverified.map(function (k) { return F.meta(k).label.toLowerCase(); }).join(", ") + "): check current rules.");
     if (x.changed.length) flags.push("Uses a figure you changed: " + x.changed.map(function (k) { return F.meta(k).label; }).join(", ") + ".");
     if (x.stale) flags.push("These terms were last checked " + x.age + " days ago. Check them again before relying on them.");
     flags.forEach(function (f) { body.appendChild(el("p", "warnline", f)); });

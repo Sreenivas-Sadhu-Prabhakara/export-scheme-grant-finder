@@ -32,7 +32,8 @@
   };
 
   // Every figure a verdict or an amount depends on. unit: "inr" (paise), "php" (centavos), "pct" (bps), "km", "months", "years".
-  // verified: false = the source is a news report or is truncated; the UI marks it "check current rules".
+  // verified: false = the source is a news report or is truncated, or law_check (22 Dec 2026) says the figure was amended
+  // on 17 Nov 2026 and must be rechecked; the UI marks it "check current rules". The full MAS/TRACE/LIFT guidelines were not read.
   var PARAMS = [
     { key: "udyamMicroInv", group: "Udyam class (India)", label: "Micro: investment up to", unit: "inr", value: 25n * CRORE / 10n, src: "udyam", verified: true },
     { key: "udyamMicroTo", group: "Udyam class (India)", label: "Micro: turnover up to", unit: "inr", value: 10n * CRORE, src: "udyam", verified: true },
@@ -40,17 +41,17 @@
     { key: "udyamSmallTo", group: "Udyam class (India)", label: "Small: turnover up to", unit: "inr", value: 100n * CRORE, src: "udyam", verified: true },
     { key: "udyamMedInv", group: "Udyam class (India)", label: "Medium: investment up to", unit: "inr", value: 125n * CRORE, src: "udyam", verified: true },
     { key: "udyamMedTo", group: "Udyam class (India)", label: "Medium: turnover up to", unit: "inr", value: 500n * CRORE, src: "udyam", verified: true },
-    { key: "masAirMS", group: "MAS airfare (India)", label: "Airfare share, micro and small", unit: "pct", value: 9500n, src: "epmNov", verified: true },
-    { key: "masAirOther", group: "MAS airfare (India)", label: "Airfare share, others", unit: "pct", value: 8000n, src: "epmNov", verified: true },
-    { key: "masTurnoverMax", group: "MAS airfare (India)", label: "Export turnover last year, at most", unit: "inr", value: 50n * CRORE, src: "epmNov", verified: true },
-    { key: "epcMonthsMin", group: "MAS airfare (India)", label: "Export Promotion Council membership, at least", unit: "months", value: 3n, src: "epmNov", verified: true },
+    { key: "masAirMS", group: "MAS airfare (India)", label: "Airfare share, micro and small", unit: "pct", value: 9500n, src: "epmNov", verified: false },
+    { key: "masAirOther", group: "MAS airfare (India)", label: "Airfare share, others", unit: "pct", value: 8000n, src: "epmNov", verified: false },
+    { key: "masTurnoverMax", group: "MAS airfare (India)", label: "Export turnover last year, at most", unit: "inr", value: 50n * CRORE, src: "epmNov", verified: false },
+    { key: "epcMonthsMin", group: "MAS airfare (India)", label: "Export Promotion Council membership, at least", unit: "months", value: 3n, src: "epmNov", verified: false },
     { key: "traceStd", group: "TRACE (India)", label: "Share, Positive List certificate", unit: "pct", value: 6000n, src: "pibEpm", verified: true },
     { key: "tracePriority", group: "TRACE (India)", label: "Share, Priority Positive List certificate", unit: "pct", value: 7500n, src: "pibEpm", verified: true },
     { key: "traceCertCap", group: "TRACE (India)", label: "Cap per certificate", unit: "inr", value: 25n * LAKH, src: "pibEpm", verified: true },
     { key: "traceAnnualCap", group: "TRACE (India)", label: "Cap per exporter per year", unit: "inr", value: 25n * LAKH, src: "pibEpm", verified: true },
-    { key: "liftShare", group: "LIFT (India)", label: "Share of actual transport cost", unit: "pct", value: 3000n, src: "pibEpm", verified: true },
-    { key: "liftAnnualCap", group: "LIFT (India)", label: "Cap per exporter per financial year", unit: "inr", value: 20n * LAKH, src: "pibEpm", verified: true },
-    { key: "liftMinKm", group: "LIFT (India)", label: "Distance to the port, at least", unit: "km", value: 100n, src: "epmNov", verified: true },
+    { key: "liftShare", group: "LIFT (India)", label: "Share of actual transport cost", unit: "pct", value: 3000n, src: "pibEpm", verified: false },
+    { key: "liftAnnualCap", group: "LIFT (India)", label: "Cap per exporter per financial year", unit: "inr", value: 20n * LAKH, src: "pibEpm", verified: false },
+    { key: "liftMinKm", group: "LIFT (India)", label: "Distance to the port, at least", unit: "km", value: 100n, src: "epmNov", verified: false },
     { key: "sbMin", group: "SB Corp exporter loan (Philippines)", label: "Smallest loan", unit: "php", value: 30000n * PESO, src: "sbcorp", verified: false },
     { key: "sbMax", group: "SB Corp exporter loan (Philippines)", label: "Largest loan", unit: "php", value: 20000000n * PESO, src: "sbcorp", verified: false },
     { key: "sbYears", group: "SB Corp exporter loan (Philippines)", label: "Years in operation for the largest loans", unit: "years", value: 2n, src: "sbcorp", verified: false }
