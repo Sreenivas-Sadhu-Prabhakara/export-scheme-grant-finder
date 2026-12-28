@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Export scheme and grant finder · Open MSME</title>
+  <meta name="description" content="Check your export business against India's Export Promotion Mission schemes (Market Access Support, TRACE, LIFT) and Philippine DTI and CITEM programmes, with the condition behind every verdict, the amount you could claim and how to apply.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Export scheme and grant finder · Open MSME">
+  <meta property="og:description" content="Which export support schemes fit your business, what they pay, and how to apply, for India and the Philippines.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">export schemes</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Exports · India &amp; Philippines</div>
+        <h1>Export scheme and grant finder</h1>
+        <p class="lede">Answer a few questions about your export business. See which market-access, certification and freight schemes fit, the condition behind every verdict, what you could claim, and how to apply.</p>
+        <div class="who">
+          <span class="pill">SME exporters</span>
+          <span class="pill reg">Export Promotion Mission (IN)</span>
+          <span class="pill reg">DTI · CITEM · SB Corp (PH)</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note">Terms last checked against the sources on <b id="checked-on">29 Dec 2026</b>. Schemes change: confirm with the agency before you spend money on the strength of this page. Your answers stay in this browser on this device.</div>
+
+      <div class="cols calc">
+        <section class="card" aria-labelledby="in-h">
+          <h2 id="in-h">Your business</h2>
+          <div class="field">
+            <span class="lbl" id="cur-l">Where you export from</span>
+            <div class="seg" role="group" aria-labelledby="cur-l">
+              <button type="button" data-country="IN" aria-pressed="true">India (₹)</button>
+              <button type="button" data-country="PH" aria-pressed="false">Philippines (₱)</button>
+            </div>
+          </div>
+
+          <div id="form-IN">
+            <fieldset class="grp">
+              <legend>Registration and size</legend>
+              <div class="row2">
+                <div class="field"><label for="iec">Importer Exporter Code (IEC)</label>
+                  <select id="iec"><option value="">Not answered</option><option value="yes">I hold a valid IEC</option><option value="no">No IEC</option></select></div>
+                <div class="field"><label for="udyamReg">Udyam registration</label>
+                  <select id="udyamReg"><option value="">Not answered</option><option value="yes">Registered</option><option value="no">Not registered</option></select></div>
+              </div>
+              <div class="field"><label for="investment">Investment in plant, machinery or equipment <span class="hint">₹, as in your Udyam filing</span></label>
+                <input type="text" id="investment" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,50,00,000" aria-describedby="e-investment"><p class="fine err" id="e-investment"></p></div>
+              <div class="row2">
+                <div class="field"><label for="turnover">Total turnover, last year <span class="hint">₹</span></label>
+                  <input type="text" id="turnover" inputmode="decimal" autocomplete="off" placeholder="e.g. 8,00,00,000" aria-describedby="e-turnover"><p class="fine err" id="e-turnover"></p></div>
+                <div class="field"><label for="exports">Of which exports, last year <span class="hint">₹</span></label>
+                  <input type="text" id="exports" inputmode="decimal" autocomplete="off" placeholder="e.g. 3,00,00,000" aria-describedby="e-exports"><p class="fine err" id="e-exports"></p></div>
+              </div>
+              <div class="field"><label for="epcMonths">Months as a member of an Export Promotion Council <span class="hint">0 if none</span></label>
+                <input type="text" id="epcMonths" inputmode="numeric" autocomplete="off" placeholder="e.g. 8" aria-describedby="e-epcMonths"><p class="fine err" id="e-epcMonths"></p></div>
+              <p class="fine" id="udyam-out" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="grp">
+              <legend>Trade fair or buyer-seller meet abroad (MAS)</legend>
+              <div class="row2">
+                <div class="field"><label for="masEvent">Event approved under MAS?</label>
+                  <select id="masEvent"><option value="">Don't know</option><option value="yes">Yes, my council says so</option><option value="no">No</option></select></div>
+                <div class="field"><label for="airfare">Your airfare for it <span class="hint">₹</span></label>
+                  <input type="text" id="airfare" inputmode="decimal" autocomplete="off" placeholder="e.g. 65,000" aria-describedby="e-airfare"><p class="fine err" id="e-airfare"></p></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="grp">
+              <legend>Certification for a buyer's market (TRACE)</legend>
+              <div class="row2">
+                <div class="field"><label for="traceList">Certificate is on</label>
+                  <select id="traceList"><option value="">Don't know</option><option value="positive">The Positive List</option><option value="priority">The Priority Positive List</option><option value="none">Neither list</option></select></div>
+                <div class="field"><label for="traceIc">Intent-to-Claim</label>
+                  <select id="traceIc"><option value="">Not answered</option><option value="notyet">Not paid yet</option><option value="before">Filed before I paid</option><option value="after">I paid without filing one</option></select></div>
+              </div>
+              <div class="row2">
+                <div class="field"><label for="traceCost">Certification cost without taxes <span class="hint">₹</span></label>
+                  <input type="text" id="traceCost" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,80,000" aria-describedby="e-traceCost"><p class="fine err" id="e-traceCost"></p></div>
+                <div class="field"><label for="traceClaimed">TRACE already claimed this year <span class="hint">₹</span></label>
+                  <input type="text" id="traceClaimed" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="e-traceClaimed"><p class="fine err" id="e-traceClaimed"></p></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="grp">
+              <legend>Inland freight to the port (LIFT)</legend>
+              <div class="row2">
+                <div class="field"><label for="liftDistrict">District notified for LIFT?</label>
+                  <select id="liftDistrict"><option value="">Don't know</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                <div class="field"><label for="liftNegative">Product on the LIFT negative list?</label>
+                  <select id="liftNegative"><option value="">Don't know</option><option value="no">No</option><option value="yes">Yes</option></select></div>
+              </div>
+              <div class="row2">
+                <div class="field"><label for="liftKm">Distance to the port, ICD or CFS <span class="hint">km</span></label>
+                  <input type="text" id="liftKm" inputmode="numeric" autocomplete="off" placeholder="e.g. 340" aria-describedby="e-liftKm"><p class="fine err" id="e-liftKm"></p></div>
+                <div class="field"><label for="liftMode">Goods travel by</label>
+                  <select id="liftMode"><option value="">Not answered</option><option value="road">Road</option><option value="rail">Rail</option><option value="water">Waterway</option><option value="air">Air</option></select></div>
+              </div>
+              <div class="field" id="liftAir-f" hidden><label for="liftAir">Premises in the North-Eastern Region, Jammu and Kashmir or Ladakh?</label>
+                <select id="liftAir"><option value="">Not answered</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+              <div class="row2">
+                <div class="field"><label for="liftCost">Actual freight cost <span class="hint">₹</span></label>
+                  <input type="text" id="liftCost" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,20,000" aria-describedby="e-liftCost"><p class="fine err" id="e-liftCost"></p></div>
+                <div class="field"><label for="liftClaimed">LIFT already claimed this financial year <span class="hint">₹</span></label>
+                  <input type="text" id="liftClaimed" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="e-liftClaimed"><p class="fine err" id="e-liftClaimed"></p></div>
+              </div>
+              <div class="field"><label for="liftIc">Intent-to-Claim</label>
+                <select id="liftIc"><option value="">Not answered</option><option value="notyet">Not booked yet</option><option value="before">Filed before I booked</option><option value="after">I booked without filing one</option></select></div>
+            </fieldset>
+          </div>
+
+          <div id="form-PH" hidden>
+            <fieldset class="grp">
+              <legend>Your business</legend>
+              <div class="row2">
+                <div class="field"><label for="phReg">Registered with DTI or SEC?</label>
+                  <select id="phReg"><option value="">Not answered</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+                <div class="field"><label for="phLocal">Products made in the Philippines?</label>
+                  <select id="phLocal"><option value="">Not answered</option><option value="yes">Yes</option><option value="no">No, I trade imported goods</option></select></div>
+              </div>
+              <div class="row2">
+                <div class="field"><label for="phSector">You make</label>
+                  <select id="phSector"><option value="">Not answered</option><option value="food">Food or beverages</option><option value="creative">Home, fashion or lifestyle goods</option><option value="other">Something else</option></select></div>
+                <div class="field"><label for="phExport">Export record</label>
+                  <select id="phExport"><option value="">Not answered</option><option value="experience">At least 1 year of direct exports</option><option value="potential">Not yet, but my product has export potential</option></select></div>
+              </div>
+              <div class="field"><label for="phClean">No pending complaints, nothing owed to CITEM, not on the DTI watchlist?</label>
+                <select id="phClean"><option value="">Not answered</option><option value="yes">All true</option><option value="no">One of these applies to me</option></select></div>
+              <div class="field"><label for="phFda">FDA License to Operate and Certificate of Product Registration?</label>
+                <select id="phFda"><option value="">Not answered</option><option value="yes">I hold both</option><option value="no">Not yet</option></select></div>
+            </fieldset>
+            <fieldset class="grp">
+              <legend>Exporter loan (SB Corp)</legend>
+              <div class="row2">
+                <div class="field"><label for="phLoan">Loan you need <span class="hint">₱</span></label>
+                  <input type="text" id="phLoan" inputmode="decimal" autocomplete="off" placeholder="e.g. 750,000" aria-describedby="e-phLoan"><p class="fine err" id="e-phLoan"></p></div>
+                <div class="field"><label for="phYears">Years in operation</label>
+                  <input type="text" id="phYears" inputmode="numeric" autocomplete="off" placeholder="e.g. 4" aria-describedby="e-phYears"><p class="fine err" id="e-phYears"></p></div>
+              </div>
+              <div class="field"><label for="phPhilexport">PHILEXPORT member?</label>
+                <select id="phPhilexport"><option value="">Not answered</option><option value="yes">Yes, active</option><option value="no">No</option></select></div>
+            </fieldset>
+          </div>
+
+          <div class="btnrow">
+            <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+            <button class="btn ghost" id="clear" type="button">Clear my answers</button>
+          </div>
+          <p class="fine" id="saved" aria-live="polite"></p>
+        </section>
+
+        <section class="card" aria-labelledby="res-h">
+          <h2 id="res-h">Schemes for you</h2>
+          <div id="banner" aria-live="polite"></div>
+          <p class="sum" id="summary" aria-live="polite"></p>
+          <p class="fine legend">✓ met · ✗ not met · ? you must confirm. "Matches" means every condition this tool can check is met, not that the agency will approve you. The list covers only the programmes shown; a scheme not shown is not ruled out.</p>
+          <div id="results"></div>
+        </section>
+      </div>
+
+      <section class="card params" aria-labelledby="par-h">
+        <h2 id="par-h">Rates and limits used</h2>
+        <p class="fine">Each figure comes from the source named under it. If the rule changes, type the new figure: results then mark that they use your figure. Figures marked "check current rules" come from a news report, not an official notice.</p>
+        <div id="params"></div>
+        <div class="btnrow"><button class="btn ghost" id="reset-params" type="button">Put back the sourced figures</button></div>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>For each programme the tool lists the conditions it can check from your answers. A condition is met (✓), not met (✗), or unknown (?) when it depends on something only an official list or the agency can tell you: a notified district, the certificate lists, whether an event is approved. One ✗ means <b>Does not match</b>; otherwise one ? means <b>Confirm first</b>. Only when every checked condition is met does it say <b>Matches</b>.</p>
+        <p><b>Udyam class</b> uses both tests, investment and turnover, with export turnover left out of turnover, under the limits in force since 1 April 2025 (micro: ₹2.5 crore / ₹10 crore; small: ₹25 crore / ₹100 crore; medium: ₹125 crore / ₹500 crore). Crossing either limit moves you up. Udyam registration is free, at udyamregistration.gov.in only.</p>
+        <p><b>Amounts</b> are worked in whole paise or centavos and rounded down, so the tool never shows more than the rule gives. TRACE pays 60% (75% on the Priority list) of the cost without taxes, at most ₹25 lakh per certificate and ₹25 lakh a year. LIFT pays 30% of actual freight, at most ₹20 lakh a financial year. MAS airfare support is up to 95% for micro and small exporters and 80% for others. Amounts already claimed this year come off the yearly cap.</p>
+        <p><b>Intent-to-Claim first.</b> For TRACE and LIFT you file an Intent-to-Claim on trade.gov.in before you pay for the certificate or book the freight, and a Reimbursement Claim after the export. Money spent before filing cannot be claimed.</p>
+
+        <details class="assumptions">
+          <summary>Worked example (made-up business)</summary>
+          <p>A made-up spice exporter: investment ₹3 crore, turnover ₹40 crore of which ₹30 crore is exports. Turnover without exports is ₹10 crore, inside the micro limit, but investment of ₹3 crore is above ₹2.5 crore, so the class is <b>small</b>.</p>
+          <p>A ₹4,00,000 FSSC 22000 audit (Priority list) gives 75% × ₹4,00,000 = <b>₹3,00,000</b> under TRACE. ₹3,00,000 of road freight over 250 km from a notified district gives 30% × ₹3,00,000 = <b>₹90,000</b> under LIFT. An ₹80,000 airfare to an approved trade fair gives 95% × ₹80,000 = <b>₹76,000</b> under MAS.</p>
+        </details>
+
+        <h2>Related Open MSME tools</h2>
+        <ul>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/rcmc-export-council-compass/">RCMC and Export-Council Compass</a>: which council to join (MAS needs membership).</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/rodtep-drawback-incentive-vault/">RoDTEP and Drawback Incentive Vault</a>: duty remission on what you ship.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/hs-ahtn-code-finder/">HS and AHTN Code Finder</a>: your product code, for the LIFT and certificate lists.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/first-export-onboarding-wizard-ph/">First-Export Onboarding Wizard</a>: registrations before a first shipment.</li>
+        </ul>
+        <div class="note">A finder to help you ask the right agency the right questions. It does not make you eligible, and it does not file anything. Not covered: India's export-credit interventions under Niryat Protsahan, state government schemes, and Philippine regional DTI programmes.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/schemes.js"></script>
+  <script src="assets/finder.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
